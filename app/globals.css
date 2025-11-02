@@ -1,0 +1,369 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ===============================
+   🎨 COLOR THEME VARIABLES
+   =============================== */
+
+:root {
+  /* Elegant LIGHT MODE (optional fallback) */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+
+  --primary: #2563eb; /* Vibrant royal blue */
+  --primary-foreground: #ffffff;
+
+  --secondary: #e2e8f0;
+  --secondary-foreground: #0f172a;
+
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+
+  --accent: #2563eb;
+  --accent-foreground: #ffffff;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #2563eb;
+
+  --chart-1: #2563eb;
+  --chart-2: #22c55e;
+  --chart-3: #fbbf24;
+  --chart-4: #8b5cf6;
+  --chart-5: #ec4899;
+
+  --radius: 0.625rem;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e2e8f0;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #2563eb;
+}
+
+/* ===============================
+   🌙 DARK MODE (Elegant + Professional)
+   =============================== */
+
+.dark {
+  --background: oklch(0.08 0.02 270); /* Elegant deep black */
+  --foreground: oklch(0.95 0.02 270); /* Soft white text */
+
+  --card: oklch(0.12 0.02 270);
+  --card-foreground: oklch(0.95 0.02 270);
+
+  --popover: oklch(0.12 0.02 270);
+  --popover-foreground: oklch(0.95 0.02 270);
+
+  --primary: oklch(0.7 0.15 260); /* Muted teal-blue */
+  --primary-foreground: oklch(0.1 0.02 270);
+
+  --secondary: oklch(0.65 0.12 300); /* Deep purple accent */
+  --secondary-foreground: oklch(0.1 0.02 270);
+
+  --muted: oklch(0.2 0.02 270);
+  --muted-foreground: oklch(0.75 0.02 270);
+
+  --accent: oklch(0.7 0.13 240); /* Cool cyan highlight */
+  --accent-foreground: oklch(0.1 0.02 270);
+
+  --destructive: oklch(0.55 0.25 20); /* Elegant muted red */
+  --destructive-foreground: oklch(0.97 0.02 270);
+
+  --border: oklch(0.22 0.02 270);
+  --input: oklch(0.2 0.02 270);
+  --ring: oklch(0.7 0.15 260);
+
+  /* Charts and visuals */
+  --chart-1: oklch(0.7 0.15 260);
+  --chart-2: oklch(0.65 0.12 300);
+  --chart-3: oklch(0.68 0.13 220);
+  --chart-4: oklch(0.75 0.14 260);
+  --chart-5: oklch(0.55 0.25 20);
+
+  /* Sidebar */
+  --sidebar: oklch(0.1 0.02 270);
+  --sidebar-foreground: oklch(0.9 0.02 270);
+  --sidebar-primary: oklch(0.7 0.15 260);
+  --sidebar-primary-foreground: oklch(0.1 0.02 270);
+  --sidebar-accent: oklch(0.68 0.13 220);
+  --sidebar-accent-foreground: oklch(0.1 0.02 270);
+  --sidebar-border: oklch(0.18 0.02 270);
+  --sidebar-ring: oklch(0.7 0.15 260);
+}
+
+/* ===============================
+   🌈 THEME INTEGRATION (Tailwind)
+   =============================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ===============================
+   🩶 BASE STYLES
+   =============================== */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50 transition-colors duration-300 ease-in-out;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* ===============================
+   🖱️ SCROLLBAR STYLE
+   =============================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #38bdf8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0ea5e9;
+}
+
+/* ===============================
+   ✨ ANIMATIONS & GRADIENTS
+   =============================== */
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Smooth gradient text effect */
+.gradient-text {
+  background: linear-gradient(135deg, #38bdf8, #8b5cf6, #ec4899);
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Floating motion for icons or headings */
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* === Global Elegant Dark Theme === */
+html, body {
+  background: linear-gradient(to bottom right, #000000, #0b0b0b, #111111);
+  color: #f5f5f5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Ensure all section backgrounds are transparent */
+section {
+  background: transparent !important;
+}
+
+/* Fix white/gray sections from Tailwind */
+.bg-white,
+.bg-gray-50,
+.bg-gray-100 {
+  background-color: transparent !important;
+}
+
+/* Cards or project boxes transparent */
+.card,
+div[class*="card"] {
+  background-color: rgba(20, 20, 20, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Text styling for readability */
+h1, h2, h3, h4, h5, h6, p, span, a {
+  color: #f1f1f1;
+}
+
+/* Optional soft AI glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top left, rgba(99,102,241,0.05), transparent 50%),
+              radial-gradient(circle at bottom right, rgba(236,72,153,0.05), transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+/* Improve text clarity on dark mode */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, p, span, a {
+  color: #ffffff;
+  text-shadow: none;
+  filter: none;
+}
+
+/* Improve text clarity on dark mode */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, p, span, a {
+  color: #ffffff;
+  text-shadow: none;
+  filter: none;
+}
+
+/* ✅ Keep this section LAST so it overrides white text inside bright cards */
+/* ===============================
+   🎯 FIX: Make project card text black for light backgrounds
+   =============================== */
+/* ===============================
+   🎯 FINAL FIX: Black text for light project cards
+   =============================== */
+
+div.project-card,
+section.project-card {
+  background: linear-gradient(to bottom right, #ffffff, #f4f4f4) !important;
+  color: #000 !important;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Make absolutely sure text inside is black */
+div.project-card * {
+  color: #000 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* Optional tag and hover styles */
+.project-card .tag,
+.project-card .badge {
+  color: #fff !important;
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* === Fix for Skill Card Text Color === */
+.skill-card,
+.skill-card * {
+  color: #000 !important; /* Force all text inside to be black */
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+/* === Fix for Certifications Section Text Visibility === */
+#skills .certification-card,
+#skills .certification-card * {
+  color: #000 !important; /* make all text black */
+  font-weight: 600;
+}
+
+/* === Fix text visibility inside Featured Projects === */
+#projects {
+  background-color: #0b0b0b; /* keeps dark section background */
+}
+
+#projects .bg-gradient-to-br {
+  color: #000 !important; /* make text black */
+}
+
+#projects .bg-gradient-to-br h3,
+#projects .bg-gradient-to-br p,
+#projects .bg-gradient-to-br span {
+  color: #000 !important;
+}
+
+#projects .bg-gradient-to-br button,
+#projects .bg-gradient-to-br a {
+  color: #fff !important;
+}
+
+#projects .bg-gradient-to-br .text-transparent {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+
+
